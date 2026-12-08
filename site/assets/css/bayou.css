@@ -1083,3 +1083,205 @@ summary:focus-visible,
         text-underline-offset: 6px;
     }
 }
+
+/*=====================================================
+    2026-12 design refresh (UX/UI audit follow-up)
+    One layer, appended last so it wins without !important
+    where possible. Each block names the audit finding it
+    answers. Brand stays black & gold; what changes is
+    contrast, hierarchy and rhythm.
+=====================================================*/
+:root {
+    --bf-ink: #12100e;
+    --bf-gold: #f0a500;
+    /* Gold for text on white/cream: #f0a500 measures 2.08:1 on
+       white and 1.85:1 on the catering cream. This deeper roux
+       gold is 5.9:1 on white, so eyebrows pass WCAG 1.4.3. */
+    --bf-gold-text: #8a5a00;
+    --bf-line-light: rgba(18, 16, 14, .12);
+}
+
+/*--- Preloader: a full-screen spinner held every page blank until
+      window.load + 400ms (first paint ~1.8s on the homepage).
+      The content is static HTML, so there is nothing to wait for. ---*/
+.fd-preloader {
+    display: none !important;
+}
+
+/*--- Eyebrow labels: one colour token per surface, sentence case.
+      Was #f0a500 (or the template's #ffb200) on white at 1.8-2.1:1. ---*/
+.sub-title,
+.home-one .sub-title {
+    color: var(--bf-gold-text);
+    text-transform: none;
+    letter-spacing: .2px;
+}
+
+.sub-title i,
+.home-one .sub-title i {
+    color: inherit;
+}
+
+.bf-dark-menu .sub-title,
+.bf-promise-dark .sub-title,
+.offer-combo-section .sub-title,
+.text-white .sub-title,
+.footer-default .sub-title {
+    color: var(--bf-gold);
+}
+
+/*--- Hero: one bold move. Bigger, tighter condensed headline so the
+      type itself carries the page, and a single filled CTA. ---*/
+.bf-hero-banner-content h1 {
+    font-size: clamp(38px, 6.2vw, 92px);
+    line-height: .95;
+    letter-spacing: -.5px;
+    margin-bottom: 24px;
+}
+
+.bf-hero-banner-content .bf-tag-line {
+    font-size: clamp(18px, 1.6vw, 24px);
+    letter-spacing: 2px;
+}
+
+/* Three gold-filled controls competed on the first screen (header
+   Order Online + Order Delivery + Order Pickup). Delivery stays
+   filled; Pickup becomes the gold outline, matching the mobile
+   sticky bar that already pairs them this way. */
+.bf-btn-row-order .bf-btn-gold + .bf-btn-gold {
+    background: transparent;
+    border-color: var(--bf-gold);
+    color: var(--bf-gold);
+}
+
+.bf-btn-row-order .bf-btn-gold + .bf-btn-gold:hover {
+    background: var(--bf-gold);
+    color: var(--bf-ink);
+}
+
+/* Hero utility links were 24px tall (Fitts index 4.3-4.9, the
+   hardest targets on the page). 44px boxes, same look. */
+.bf-hero-banner-content .bf-hero-link a {
+    display: inline-block;
+    padding: 10px 0;
+}
+
+/*--- Dish cards: the title link was 20px tall (17px on mobile),
+      under the 24px WCAG 2.5.8 floor. Make it a full-width row. ---*/
+.bf-dish-card h4 a {
+    display: block;
+    padding: 6px 0 8px;
+}
+
+.bf-dish-card .bf-dish-photo {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .06);
+}
+
+/* Homepage only: six 150px thumbnails read as a strip of icons.
+   Three larger plates per row let the food sell itself. */
+@media (min-width: 768px) {
+    .home-one .bf-dark-menu .bf-dish-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 34px 28px;
+        max-width: 1020px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .home-one .bf-dark-menu .bf-dish-card .bf-dish-photo {
+        aspect-ratio: 4 / 3;
+        border-radius: 14px;
+    }
+
+    .home-one .bf-dark-menu .bf-dish-card h4 {
+        font-size: 24px;
+        letter-spacing: .5px;
+    }
+}
+
+/*--- Menu page category headings: the accent colour split words
+      mid-way ("Specialt|ies", "Si|des"). One colour per heading. ---*/
+.bf-menu-category-header h2 span {
+    color: inherit;
+}
+
+/*--- Homepage FAQ: nine Q&As stacked with an identical 20px gap
+      (no grouping, 1,280px tall). Question/answer pairs now sit
+      side by side with a rule between pairs. ---*/
+.faq-section .foodix-accordion .accordion-item {
+    margin-bottom: 0 !important;
+    padding: 22px 0;
+    border-top: 1px solid var(--bf-line-light);
+}
+
+.faq-section .foodix-accordion .accordion-item:last-child {
+    border-bottom: 1px solid var(--bf-line-light);
+}
+
+.faq-section .foodix-accordion .accordion-item h3 {
+    font-size: 22px;
+    line-height: 1.25;
+}
+
+.faq-section .foodix-accordion .accordion-item p {
+    margin: 0;
+    max-width: 68ch;
+}
+
+.faq-section .foodix-accordion .accordion-item p a {
+    color: var(--bf-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--bf-gold);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+@media (min-width: 992px) {
+    .faq-section .foodix-accordion .accordion-item {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 40px;
+        align-items: start;
+    }
+
+    .faq-section .foodix-accordion .accordion-item h3 {
+        margin: 0 !important;
+    }
+}
+
+/*--- Footer: the template's floating green leaf/herb shapes are
+      off-brand, and each <img alt="shape"> was read aloud seven
+      times by screen readers. Footer ground matches the header ink
+      (was a blue-grey #121619). ---*/
+.footer-default .footer-shape {
+    display: none;
+}
+
+.footer-default {
+    background-color: var(--bf-ink);
+}
+
+/*--- Blog posts: body copy ran 856px wide at 16px (~120 characters
+      a line). Cap the measure near 70 characters and open the
+      leading a touch. ---*/
+.blog-details-wrapper .post-content p,
+.blog-details-wrapper .post-content ul,
+.blog-details-wrapper .post-content ol {
+    max-width: 70ch;
+}
+
+.blog-details-wrapper .post-content p {
+    font-size: 17px;
+    line-height: 1.75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bf-dish-card .bf-dish-photo img,
+    .bf-btn {
+        transition: none;
+    }
+
+    .bf-dish-card:hover .bf-dish-photo img {
+        transform: none;
+    }
+}
