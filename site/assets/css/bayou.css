@@ -420,6 +420,7 @@
 
 /*--- Logo image (full badge, never cropped) ---*/
 .site-logo-img {
+    aspect-ratio: 1 / 1;
     display: inline-block;
     height: 72px;
     width: auto;
@@ -1284,4 +1285,9 @@ summary:focus-visible,
     .bf-dish-card:hover .bf-dish-photo img {
         transform: none;
     }
+}
+
+/* Images with width/height attributes keep their ratio when CSS constrains the width */
+:where(img[width][height]) {
+    height: auto;
 }
