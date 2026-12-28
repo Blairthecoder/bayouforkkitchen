@@ -61,11 +61,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bayouforkkitchen.com/menu/fried-shrimp-po-boy</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bayouforkkitchen.com/menu/crawfish-fettuccine</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -180,12 +175,6 @@
   </url>
   <url>
     <loc>https://bayouforkkitchen.com/blog/soul-food-creole-comfort-food-southwest-houston</loc>
-    <lastmod>2026-10-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bayouforkkitchen.com/blog/shrimp-po-boys-southwest-houston</loc>
     <lastmod>2026-10-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

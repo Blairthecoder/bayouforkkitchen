@@ -8,3 +8,9 @@ https://www.bayouforkkitchen.com/*       https://bayouforkkitchen.com/:splat    
 /blog-details.html          /blog       301
 /menu-details                /menu       301
 /menu-details.html           /menu       301
+
+# Po-boys are no longer on the menu
+/menu/fried-shrimp-po-boy               /menu       301
+/menu/fried-shrimp-po-boy.html          /menu       301
+/blog/shrimp-po-boys-southwest-houston       /blog   301
+/blog/shrimp-po-boys-southwest-houston.html  /blog   301
